@@ -1,0 +1,142 @@
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://esm.run/@google/genai"
+  }
+}
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EchoMasters - Premium Ultrasound Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        .prf-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.3; }
+            25% { transform: translateY(-20px) translateX(10px); opacity: 0.7; }
+            50% { transform: translateY(0px) translateX(-10px); opacity: 0.3; }
+            75% { transform: translateY(20px) translateX(5px); opacity: 0.7; }
+        }
+        .animate-float {
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes waveMotion {
+            0%, 100% { d: path('M0,30 Q25,10 50,30 T100,30'); }
+            50% { d: path('M0,30 Q25,50 50,30 T100,30'); }
+        }
+        .animate-waveMotion {
+            animation: waveMotion 3s ease-in-out infinite;
+        }
+        
+        @keyframes waveParticleMotion {
+            0%, 100% { transform: translateY(0px); }
+            25% { transform: translateY(-30px); }
+            50% { transform: translateY(0px); }
+            75% { transform: translateY(30px); }
+        }
+        .animate-waveParticleMotion {
+            animation: waveParticleMotion 4s ease-in-out infinite;
+        }
+        
+        @keyframes crystalVibration {
+            0% { transform: scaleX(1) scaleY(1); }
+            100% { transform: scaleX(1.1) scaleY(0.9); }
+        }
+        .animate-crystalVibration {
+            animation: crystalVibration 0.3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes targetMovement {
+            0% { left: 20%; }
+            100% { left: 80%; transform: translateX(-100%);}
+        }
+        .animate-targetMovement {
+            animation: targetMovement 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes waveExpansion {
+            0% { width: 20px; height: 20px; opacity: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+            100% { width: 200px; height: 200px; opacity: 0; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+        }
+        .animate-waveExpansion {
+            animation: waveExpansion 2s linear infinite;
+        }
+
+        @keyframes targetHit {
+            0% { transform: scale(1); box-shadow: 0 2px 10px rgba(76, 236, 196, 0.3); }
+            50% { transform: scale(1.2); box-shadow: 0 4px 20px rgba(76, 236, 196, 0.8); }
+            100% { transform: scale(1); box-shadow: 0 2px 10px rgba(76, 236, 196, 0.3); }
+        }
+        .animate-targetHit {
+            animation: targetHit 0.5s ease-in-out;
+        }
+
+        @keyframes continuousPulse {
+            0%, 100% { height: 0; opacity: 0.8; }
+            25% { height: 100%; opacity: 1; }
+            50% { height: 100%; opacity: 0.6; }
+            75% { height: 50%; opacity: 0.8; }
+        }
+        .animate-continuousPulse {
+            animation: continuousPulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes pulseTrain {
+            0% { opacity: 0; transform: translateX(-20px); }
+            10% { opacity: 1; transform: translateX(0); }
+            90% { opacity: 1; transform: translateX(0); }
+            100% { opacity: 0; transform: translateX(20px); }
+        }
+        .animate-pulseTrain {
+             animation: pulseTrain 2s linear infinite;
+        }
+        
+        @keyframes drawPulse {
+            to { stroke-dashoffset: 0; }
+        }
+        .animate-drawPulse {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawPulse 2s ease-in-out forwards;
+        }
+
+        @keyframes targetPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 20px rgba(76, 236, 196, 0.8); }
+        }
+        .animate-targetPulse {
+            animation: targetPulse 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
